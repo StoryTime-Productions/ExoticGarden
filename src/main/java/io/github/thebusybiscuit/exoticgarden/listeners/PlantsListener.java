@@ -185,7 +185,7 @@ public class PlantsListener implements Listener {
                             }
                         }
 
-                        BlockStorage.store(blockAbove, berry.getItem());
+                        BlockStorage.store(blockAbove, berry.getID());
                         e.getLocation().getBlock().setType(Material.OAK_LEAVES);
                         blockAbove.setType(Material.PLAYER_HEAD);
                         Rotatable rotatable = (Rotatable) blockAbove.getBlockData();
@@ -205,7 +205,7 @@ public class PlantsListener implements Listener {
                     }
 
                     BlockStorage.deleteLocationInfoUnsafely(e.getLocation(), false);
-                    BlockStorage.store(e.getLocation().getBlock(), berry.getItem());
+                    BlockStorage.store(e.getLocation().getBlock(), berry.getID());
                     e.getWorld().playEffect(e.getLocation(), Effect.STEP_SOUND, Material.OAK_LEAVES);
                     break;
                 }
@@ -227,7 +227,7 @@ public class PlantsListener implements Listener {
         for (int y = e.getWorld().getMaxHeight(); y > 30; y--) {
             Block current = e.getWorld().getBlockAt(x, y, z);
             if (!current.getType().isSolid() && current.getType() != Material.WATER && berry.isSoil(current.getRelative(BlockFace.DOWN).getType())) {
-                BlockStorage.store(current, berry.getItem());
+                BlockStorage.store(current, berry.getID());
                 switch (berry.getType()) {
                 case BUSH:
                     if (isPaper) {
@@ -266,7 +266,7 @@ public class PlantsListener implements Listener {
                     }
                     else {
                         plugin.getServer().getScheduler().scheduleSyncDelayedTask(plugin, () -> {
-                            BlockStorage.store(current.getRelative(BlockFace.UP), berry.getItem());
+                            BlockStorage.store(current.getRelative(BlockFace.UP), berry.getID());
                             current.setType(Material.OAK_LEAVES);
                             current.getRelative(BlockFace.UP).setType(Material.PLAYER_HEAD);
                             Rotatable ss = (Rotatable) current.getRelative(BlockFace.UP).getBlockData();
@@ -305,7 +305,7 @@ public class PlantsListener implements Listener {
                 dropFruitFromTree(e.getBlock());
             }
 
-            if (e.getBlock().getType() == Material.GRASS) {
+            if (e.getBlock().getType() == Material.SHORT_GRASS) {
                 if (!ExoticGarden.getGrassDrops().keySet().isEmpty() && e.getPlayer().getGameMode() != GameMode.CREATIVE) {
                     Random random = ThreadLocalRandom.current();
 
@@ -390,7 +390,7 @@ public class PlantsListener implements Listener {
 
             if (item instanceof BonemealableItem && ((BonemealableItem) item).isBonemealDisabled()) {
                 e.setCancelled(true);
-                b.getWorld().spawnParticle(Particle.VILLAGER_ANGRY, b.getLocation().clone().add(0.5, 0, 0.5), 4);
+                b.getWorld().spawnParticle(Particle.ANGRY_VILLAGER, b.getLocation().clone().add(0.5, 0, 0.5), 4);
                 b.getWorld().playSound(b.getLocation(), Sound.ENTITY_VILLAGER_NO, 1, 1);
             }
         }
